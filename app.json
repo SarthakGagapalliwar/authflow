@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "Passwordless Auth",
+    "slug": "passwordlessAuthenticationFlow",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.passwordless.auth"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.passwordless.auth"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}
