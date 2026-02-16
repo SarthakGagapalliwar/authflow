@@ -141,20 +141,26 @@ const styles = StyleSheet.create({
     height: BOX_SIZE + 8,
     borderWidth: 1.5,
     borderColor: COLORS.border,
-    borderRadius: RADIUS.md,
-    backgroundColor: COLORS.background,
+    borderRadius: RADIUS.lg,
+    backgroundColor: COLORS.surfaceAlt,
     justifyContent: "center",
     alignItems: "center",
   },
   boxFilled: {
     borderColor: COLORS.primary,
-    backgroundColor: COLORS.surface,
+    backgroundColor: COLORS.surfaceElevated,
+    shadowColor: COLORS.primary,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.25,
+    shadowRadius: 8,
+    elevation: 4,
   },
   boxError: {
     borderColor: COLORS.error,
+    shadowColor: COLORS.error,
   },
   boxDisabled: {
-    backgroundColor: COLORS.surfaceAlt,
+    backgroundColor: COLORS.disabled,
   },
   input: {
     fontSize: FONT_SIZE.xxl,
@@ -166,7 +172,7 @@ const styles = StyleSheet.create({
     padding: 0,
   },
   inputFilled: {
-    color: COLORS.primary,
+    color: COLORS.primaryLight,
   },
   inputError: {
     color: COLORS.error,

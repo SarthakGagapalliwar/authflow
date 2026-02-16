@@ -49,7 +49,7 @@ export default function App() {
 
   return (
     <SafeAreaProvider onLayout={onLayoutRootView}>
-      <StatusBar style="dark" />
+      <StatusBar style="light" />
       <RootNavigator />
       <AppToaster />
     </SafeAreaProvider>
@@ -61,6 +61,6 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: COLORS.background,
+    backgroundColor: "#080A12",
   },
 });

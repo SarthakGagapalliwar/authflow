@@ -1,4 +1,4 @@
-import React, { useCallback, useRef } from 'react';
+import React, { useCallback, useRef } from "react";
 import {
   Pressable,
   Text,
@@ -7,10 +7,10 @@ import {
   ActivityIndicator,
   View,
   Platform,
-} from 'react-native';
-import { COLORS, SPACING, RADIUS, FONT_SIZE, TIMING } from '@/constants';
+} from "react-native";
+import { COLORS, SPACING, RADIUS, FONT_SIZE, TIMING } from "@/constants";
 
-type ButtonVariant = 'primary' | 'secondary' | 'text';
+type ButtonVariant = "primary" | "secondary" | "text";
 
 interface ButtonProps {
   title: string;
@@ -24,7 +24,7 @@ interface ButtonProps {
 export function Button({
   title,
   onPress,
-  variant = 'primary',
+  variant = "primary",
   loading = false,
   disabled = false,
   style,
@@ -65,7 +65,7 @@ export function Button({
         <View style={styles.loadingContainer}>
           <ActivityIndicator
             size="small"
-            color={variant === 'primary' ? COLORS.textInverse : COLORS.primary}
+            color={variant === "primary" ? COLORS.textInverse : COLORS.primary}
           />
         </View>
       ) : (
@@ -79,18 +79,18 @@ const styles = StyleSheet.create({
   container: {
     height: 56,
     borderRadius: RADIUS.lg,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     paddingHorizontal: SPACING.xl,
-    width: '100%',
+    width: "100%",
   },
   loadingContainer: {
     height: 20,
-    justifyContent: 'center',
+    justifyContent: "center",
   },
   text: {
     fontSize: FONT_SIZE.md,
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: "Inter_600SemiBold",
     letterSpacing: 0.2,
   },
 
@@ -98,29 +98,29 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primary,
     ...Platform.select({
       web: {
-        boxShadow: '0px 2px 8px rgba(37, 99, 235, 0.3)',
-        cursor: 'pointer',
+        boxShadow: "0px 4px 20px rgba(139, 92, 246, 0.4)",
+        cursor: "pointer",
       },
       default: {
         shadowColor: COLORS.primary,
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.3,
-        shadowRadius: 8,
-        elevation: 3,
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.45,
+        shadowRadius: 16,
+        elevation: 8,
       },
     }),
   },
   primaryPressed: {
     backgroundColor: COLORS.primaryDark,
-    transform: [{ scale: 0.98 }],
+    transform: [{ scale: 0.97 }],
   },
   primaryText: {
     color: COLORS.textInverse,
   },
   primaryDisabled: {
     backgroundColor: COLORS.disabled,
-    ...(Platform.OS === 'web'
-      ? { boxShadow: 'none' as any }
+    ...(Platform.OS === "web"
+      ? { boxShadow: "none" as any }
       : { shadowOpacity: 0, elevation: 0 }),
   },
   primaryTextDisabled: {
@@ -128,22 +128,22 @@ const styles = StyleSheet.create({
   },
 
   secondaryContainer: {
-    backgroundColor: COLORS.background,
+    backgroundColor: "transparent",
     borderWidth: 1.5,
     borderColor: COLORS.primary,
     ...Platform.select({
       web: {
-        cursor: 'pointer',
+        cursor: "pointer",
       },
       default: {},
     }),
   },
   secondaryPressed: {
-    backgroundColor: COLORS.primaryLight + '15',
-    transform: [{ scale: 0.98 }],
+    backgroundColor: "rgba(139, 92, 246, 0.1)",
+    transform: [{ scale: 0.97 }],
   },
   secondaryText: {
-    color: COLORS.primary,
+    color: COLORS.primaryLight,
   },
   secondaryDisabled: {
     borderColor: COLORS.disabled,
@@ -153,11 +153,11 @@ const styles = StyleSheet.create({
   },
 
   textContainer: {
-    backgroundColor: 'transparent',
+    backgroundColor: "transparent",
     height: 40,
     ...Platform.select({
       web: {
-        cursor: 'pointer',
+        cursor: "pointer",
       },
       default: {},
     }),
@@ -166,10 +166,10 @@ const styles = StyleSheet.create({
     opacity: 0.7,
   },
   textText: {
-    color: COLORS.primary,
+    color: COLORS.primaryLight,
   },
   textDisabled: {
-    backgroundColor: 'transparent',
+    backgroundColor: "transparent",
   },
   textTextDisabled: {
     color: COLORS.textTertiary,

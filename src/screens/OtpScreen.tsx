@@ -6,8 +6,10 @@ import {
   Platform,
   ScrollView,
   Alert,
+  Animated,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { LinearGradient } from "expo-linear-gradient";
 import { OtpScreenProps } from "@/types";
 import { COLORS, SPACING, RADIUS, OTP_CONFIG } from "@/constants";
 import { OtpManager } from "@/services";
@@ -27,11 +29,59 @@ export default function OtpScreen({ navigation, route }: OtpScreenProps) {
   const [timerKey, setTimerKey] = useState(0);
   const isMounted = useRef(true);
 
+  // Animations
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+  const slideAnim = useRef(new Animated.Value(20)).current;
+  const shakeAnim = useRef(new Animated.Value(0)).current;
+
   useEffect(() => {
+    Animated.parallel([
+      Animated.timing(fadeAnim, {
+        toValue: 1,
+        duration: 600,
+        useNativeDriver: true,
+      }),
+      Animated.timing(slideAnim, {
+        toValue: 0,
+        duration: 600,
+        useNativeDriver: true,
+      }),
+    ]).start();
+
     return () => {
       isMounted.current = false;
     };
   }, []);
+
+  const triggerShake = useCallback(() => {
+    Animated.sequence([
+      Animated.timing(shakeAnim, {
+        toValue: 10,
+        duration: 50,
+        useNativeDriver: true,
+      }),
+      Animated.timing(shakeAnim, {
+        toValue: -10,
+        duration: 50,
+        useNativeDriver: true,
+      }),
+      Animated.timing(shakeAnim, {
+        toValue: 8,
+        duration: 50,
+        useNativeDriver: true,
+      }),
+      Animated.timing(shakeAnim, {
+        toValue: -8,
+        duration: 50,
+        useNativeDriver: true,
+      }),
+      Animated.timing(shakeAnim, {
+        toValue: 0,
+        duration: 50,
+        useNativeDriver: true,
+      }),
+    ]).start();
+  }, [shakeAnim]);
 
   const handleOtpChange = useCallback(
     (value: string) => {
@@ -66,6 +116,7 @@ export default function OtpScreen({ navigation, route }: OtpScreenProps) {
           navigation.replace("Session", { email });
         } else {
           setRemainingAttempts(result.remainingAttempts);
+          triggerShake();
 
           switch (result.error) {
             case "INVALID_OTP":
@@ -98,7 +149,7 @@ export default function OtpScreen({ navigation, route }: OtpScreenProps) {
         }
       }
     },
-    [otp, email, navigation],
+    [otp, email, navigation, triggerShake],
   );
 
   const handleOtpComplete = useCallback(
@@ -155,113 +206,165 @@ export default function OtpScreen({ navigation, route }: OtpScreenProps) {
   }, [email, navigation]);
 
   return (
-    <SafeAreaView style={styles.container}>
-      <KeyboardAvoidingView
-        behavior={Platform.OS === "ios" ? "padding" : "height"}
-        style={styles.keyboardView}
-      >
-        <ScrollView
-          contentContainerStyle={styles.scrollContent}
-          keyboardShouldPersistTaps="handled"
-          showsVerticalScrollIndicator={false}
+    <View style={styles.container}>
+      {/* Subtle top glow */}
+      <View style={styles.glowOrb}>
+        <LinearGradient
+          colors={["rgba(139, 92, 246, 0.1)", "transparent"]}
+          style={StyleSheet.absoluteFill}
+          start={{ x: 0.5, y: 0 }}
+          end={{ x: 0.5, y: 1 }}
+        />
+      </View>
+
+      <SafeAreaView style={styles.safeArea}>
+        <KeyboardAvoidingView
+          behavior={Platform.OS === "ios" ? "padding" : "height"}
+          style={styles.keyboardView}
         >
-          <View style={styles.content}>
-            <View style={styles.iconContainer}>
-              <View style={styles.iconCircle}>
-                <Typography variant="display" style={styles.iconText}>
-                  ✉️
+          <ScrollView
+            contentContainerStyle={styles.scrollContent}
+            keyboardShouldPersistTaps="handled"
+            showsVerticalScrollIndicator={false}
+          >
+            <Animated.View
+              style={[
+                styles.content,
+                {
+                  opacity: fadeAnim,
+                  transform: [{ translateY: slideAnim }],
+                },
+              ]}
+            >
+              <View style={styles.iconContainer}>
+                <LinearGradient
+                  colors={[COLORS.surfaceElevated, COLORS.surface]}
+                  style={styles.iconCircle}
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 1 }}
+                >
+                  <Typography variant="display" style={styles.iconText}>
+                    ✉️
+                  </Typography>
+                </LinearGradient>
+              </View>
+
+              <View style={styles.header}>
+                <Typography
+                  variant="heading"
+                  align="center"
+                  style={styles.title}
+                >
+                  Enter Verification Code
+                </Typography>
+                <Typography
+                  variant="body"
+                  color="secondary"
+                  align="center"
+                  style={styles.subtitle}
+                >
+                  We sent a 6-digit code to
+                </Typography>
+                <Typography
+                  variant="body"
+                  color="primary"
+                  weight="semiBold"
+                  align="center"
+                >
+                  {email}
                 </Typography>
               </View>
-            </View>
 
-            <View style={styles.header}>
-              <Typography variant="heading" align="center" style={styles.title}>
-                Enter Verification Code
-              </Typography>
-              <Typography
-                variant="body"
-                color="secondary"
-                align="center"
-                style={styles.subtitle}
+              <Animated.View
+                style={[
+                  styles.card,
+                  { transform: [{ translateX: shakeAnim }] },
+                ]}
               >
-                We sent a 6-digit code to
-              </Typography>
-              <Typography
-                variant="body"
-                color="primary"
-                weight="semiBold"
-                align="center"
-              >
-                {email}
-              </Typography>
-            </View>
+                <OtpInput
+                  value={otp}
+                  onChange={handleOtpChange}
+                  onComplete={handleOtpComplete}
+                  length={OTP_CONFIG.LENGTH}
+                  disabled={isLoading}
+                  error={!!error}
+                />
 
-            <View style={styles.card}>
-              <OtpInput
-                value={otp}
-                onChange={handleOtpChange}
-                onComplete={handleOtpComplete}
-                length={OTP_CONFIG.LENGTH}
-                disabled={isLoading}
-                error={!!error}
-              />
+                <View style={styles.timerContainer}>
+                  <CountdownTimer
+                    key={timerKey}
+                    duration={OTP_CONFIG.EXPIRY_SECONDS}
+                    onExpire={handleExpire}
+                    isExpired={isExpired}
+                  />
+                </View>
 
-              <View style={styles.timerContainer}>
-                <CountdownTimer
-                  key={timerKey}
-                  duration={OTP_CONFIG.EXPIRY_SECONDS}
-                  onExpire={handleExpire}
-                  isExpired={isExpired}
+                {error && (
+                  <View style={styles.errorContainer}>
+                    <View style={styles.errorBadge}>
+                      <Typography
+                        variant="caption"
+                        color="error"
+                        align="center"
+                      >
+                        {error}
+                      </Typography>
+                    </View>
+                  </View>
+                )}
+              </Animated.View>
+
+              <View style={styles.actions}>
+                <Button
+                  title="Verify"
+                  onPress={() => handleVerify()}
+                  loading={isLoading}
+                  disabled={
+                    otp.length !== OTP_CONFIG.LENGTH ||
+                    isExpired ||
+                    remainingAttempts === 0
+                  }
+                />
+
+                <Button
+                  title="Resend Code"
+                  variant="text"
+                  onPress={handleResend}
+                  disabled={isLoading}
+                  style={styles.resendButton}
+                />
+
+                <Button
+                  title="← Change Email"
+                  variant="text"
+                  onPress={handleBack}
+                  disabled={isLoading}
                 />
               </View>
-
-              {error && (
-                <View style={styles.errorContainer}>
-                  <Typography variant="caption" color="error" align="center">
-                    {error}
-                  </Typography>
-                </View>
-              )}
-            </View>
-
-            <View style={styles.actions}>
-              <Button
-                title="Verify"
-                onPress={() => handleVerify()}
-                loading={isLoading}
-                disabled={
-                  otp.length !== OTP_CONFIG.LENGTH ||
-                  isExpired ||
-                  remainingAttempts === 0
-                }
-              />
-
-              <Button
-                title="Resend Code"
-                variant="text"
-                onPress={handleResend}
-                disabled={isLoading}
-                style={styles.resendButton}
-              />
-
-              <Button
-                title="← Change Email"
-                variant="text"
-                onPress={handleBack}
-                disabled={isLoading}
-              />
-            </View>
-          </View>
-        </ScrollView>
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+            </Animated.View>
+          </ScrollView>
+        </KeyboardAvoidingView>
+      </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.surface,
+    backgroundColor: COLORS.background,
+  },
+  safeArea: {
+    flex: 1,
+  },
+  glowOrb: {
+    position: "absolute",
+    top: -80,
+    left: -40,
+    right: -40,
+    height: 300,
+    borderRadius: 150,
+    overflow: "hidden",
   },
   keyboardView: {
     flex: 1,
@@ -284,9 +387,10 @@ const styles = StyleSheet.create({
     width: 80,
     height: 80,
     borderRadius: 40,
-    backgroundColor: COLORS.primaryLight + "20",
     justifyContent: "center",
     alignItems: "center",
+    borderWidth: 1,
+    borderColor: COLORS.border,
   },
   iconText: {
     fontSize: 36,
@@ -297,26 +401,29 @@ const styles = StyleSheet.create({
   },
   title: {
     marginBottom: SPACING.md,
+    color: COLORS.textInverse,
   },
   subtitle: {
     marginBottom: SPACING.xs,
   },
   card: {
-    backgroundColor: COLORS.background,
+    backgroundColor: COLORS.surface,
     borderRadius: RADIUS.xl,
     padding: SPACING.xl,
     marginBottom: SPACING.xl,
     alignItems: "center",
+    borderWidth: 1,
+    borderColor: COLORS.border,
     ...Platform.select({
       web: {
-        boxShadow: "0px 4px 12px rgba(0, 0, 0, 0.08)",
+        boxShadow: "0px 8px 32px rgba(0, 0, 0, 0.4)",
       },
       default: {
         shadowColor: "#000",
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.08,
-        shadowRadius: 12,
-        elevation: 4,
+        shadowOffset: { width: 0, height: 8 },
+        shadowOpacity: 0.4,
+        shadowRadius: 24,
+        elevation: 8,
       },
     }),
   },
@@ -325,6 +432,12 @@ const styles = StyleSheet.create({
   },
   errorContainer: {
     marginTop: SPACING.md,
+    paddingHorizontal: SPACING.md,
+  },
+  errorBadge: {
+    backgroundColor: COLORS.errorLight,
+    borderRadius: RADIUS.md,
+    paddingVertical: SPACING.sm,
     paddingHorizontal: SPACING.md,
   },
   actions: {

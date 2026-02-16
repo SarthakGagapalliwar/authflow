@@ -1,4 +1,4 @@
-import React, { useState, useCallback, forwardRef } from 'react';
+import React, { useState, useCallback, forwardRef } from "react";
 import {
   View,
   TextInput,
@@ -8,8 +8,8 @@ import {
   ViewStyle,
   Platform,
   Pressable,
-} from 'react-native';
-import { COLORS, SPACING, RADIUS, FONT_SIZE } from '@/constants';
+} from "react-native";
+import { COLORS, SPACING, RADIUS, FONT_SIZE } from "@/constants";
 
 interface InputProps extends TextInputProps {
   label?: string;
@@ -18,16 +18,8 @@ interface InputProps extends TextInputProps {
 }
 
 export const Input = forwardRef<TextInput, InputProps>(function Input(
-  {
-    label,
-    error,
-    containerStyle,
-    onFocus,
-    onBlur,
-    editable = true,
-    ...rest
-  },
-  ref
+  { label, error, containerStyle, onFocus, onBlur, editable = true, ...rest },
+  ref,
 ) {
   const [isFocused, setIsFocused] = useState(false);
   const inputRef = React.useRef<TextInput>(null);
@@ -38,7 +30,7 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
       setIsFocused(true);
       onFocus?.(e);
     },
-    [onFocus]
+    [onFocus],
   );
 
   const handleBlur = useCallback(
@@ -46,7 +38,7 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
       setIsFocused(false);
       onBlur?.(e);
     },
-    [onBlur]
+    [onBlur],
   );
 
   const handleContainerPress = useCallback(() => {
@@ -74,10 +66,7 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
       >
         <TextInput
           ref={resolvedRef}
-          style={[
-            styles.input,
-            !editable && styles.inputTextDisabled,
-          ]}
+          style={[styles.input, !editable && styles.inputTextDisabled]}
           placeholderTextColor={COLORS.textTertiary}
           onFocus={handleFocus}
           onBlur={handleBlur}
@@ -86,57 +75,57 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
         />
       </Pressable>
 
-      {error && (
-        <Text style={styles.error}>{error}</Text>
-      )}
+      {error && <Text style={styles.error}>{error}</Text>}
     </View>
   );
 });
 
 const styles = StyleSheet.create({
   container: {
-    width: '100%',
+    width: "100%",
   },
   label: {
     fontSize: FONT_SIZE.sm,
-    fontFamily: 'Inter_500Medium',
+    fontFamily: "Inter_500Medium",
     color: COLORS.textSecondary,
     marginBottom: SPACING.sm,
+    letterSpacing: 0.3,
   },
   inputContainer: {
     height: 56,
     borderWidth: 1.5,
     borderRadius: RADIUS.lg,
-    backgroundColor: COLORS.background,
+    backgroundColor: COLORS.surfaceAlt,
     paddingHorizontal: SPACING.lg,
-    justifyContent: 'center',
+    justifyContent: "center",
   },
   inputFocused: {
-    backgroundColor: COLORS.surface,
+    backgroundColor: COLORS.surfaceElevated,
+    borderColor: COLORS.borderFocus,
     ...Platform.select({
       web: {
-        boxShadow: `0 0 0 3px ${COLORS.primary}20`,
+        boxShadow: `0 0 0 3px rgba(139, 92, 246, 0.15)`,
       },
       default: {},
     }),
   },
   inputDisabled: {
-    backgroundColor: COLORS.surfaceAlt,
+    backgroundColor: COLORS.disabled,
   },
   input: {
     flex: 1,
     fontSize: FONT_SIZE.md,
-    fontFamily: 'Inter_400Regular',
+    fontFamily: "Inter_400Regular",
     color: COLORS.textPrimary,
     padding: 0,
-    ...(Platform.OS === 'web' ? { outlineStyle: 'none' as any } : {}),
+    ...(Platform.OS === "web" ? { outlineStyle: "none" as any } : {}),
   },
   inputTextDisabled: {
     color: COLORS.textTertiary,
   },
   error: {
     fontSize: FONT_SIZE.sm,
-    fontFamily: 'Inter_400Regular',
+    fontFamily: "Inter_400Regular",
     color: COLORS.error,
     marginTop: SPACING.sm,
   },

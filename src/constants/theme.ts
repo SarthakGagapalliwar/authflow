@@ -1,33 +1,37 @@
-
 export const COLORS = {
+  // Primary — Rich violet
+  primary: "#8B5CF6",
+  primaryDark: "#7C3AED",
+  primaryLight: "#A78BFA",
+  primaryGlow: "rgba(139, 92, 246, 0.18)",
 
-  primary: '#2563EB', 
-  primaryDark: '#1D4ED8', 
-  primaryLight: '#3B82F6',
+  // Backgrounds — Deep charcoal-navy
+  background: "#080A12",
+  surface: "#111427",
+  surfaceAlt: "#191D33",
+  surfaceElevated: "#1F2440",
 
-  background: '#FFFFFF',
-  surface: '#F8FAFC',
-  surfaceAlt: '#F1F5F9',
+  // Text
+  textPrimary: "#E8ECF4",
+  textSecondary: "#737B96",
+  textTertiary: "#434A63",
+  textInverse: "#FFFFFF",
 
-  textPrimary: '#0F172A', 
-  textSecondary: '#475569', 
-  textTertiary: '#94A3B8', 
-  textInverse: '#FFFFFF',
+  // Semantic
+  success: "#10B981",
+  successLight: "rgba(16, 185, 129, 0.12)",
+  error: "#F43F5E",
+  errorLight: "rgba(244, 63, 94, 0.12)",
+  warning: "#F59E0B",
+  warningLight: "rgba(245, 158, 11, 0.12)",
 
+  // Borders
+  border: "#1C2039",
+  borderFocus: "#8B5CF6",
 
-  success: '#059669', 
-  successLight: '#D1FAE5', 
-  error: '#DC2626', 
-  errorLight: '#FEE2E2', 
-  warning: '#D97706', 
-  warningLight: '#FEF3C7', 
-
-  border: '#E2E8F0',
-  borderFocus: '#2563EB', 
-
-
-  disabled: '#CBD5E1', 
-  overlay: 'rgba(15, 23, 42, 0.5)',
+  // State
+  disabled: "#262B45",
+  overlay: "rgba(0, 0, 0, 0.75)",
 } as const;
 
 export const SPACING = {
@@ -59,14 +63,12 @@ export const FONT_SIZE = {
   display: 40,
 } as const;
 
-
 export const FONT_WEIGHT = {
-  regular: '400',
-  medium: '500',
-  semiBold: '600',
-  bold: '700',
+  regular: "400",
+  medium: "500",
+  semiBold: "600",
+  bold: "700",
 } as const;
-
 
 export const LINE_HEIGHT = {
   tight: 1.2,
@@ -76,25 +78,32 @@ export const LINE_HEIGHT = {
 
 export const SHADOWS = {
   sm: {
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 2,
-    elevation: 1,
+    shadowOpacity: 0.3,
+    shadowRadius: 3,
+    elevation: 2,
   },
   md: {
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.4,
+    shadowRadius: 8,
+    elevation: 4,
   },
   lg: {
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 8,
-    elevation: 5,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.5,
+    shadowRadius: 16,
+    elevation: 8,
+  },
+  glow: {
+    shadowColor: COLORS.primary,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.35,
+    shadowRadius: 16,
+    elevation: 8,
   },
 } as const;
 
@@ -106,12 +115,14 @@ export const PRESETS = {
   },
   card: {
     backgroundColor: COLORS.surface,
-    borderRadius: RADIUS.lg,
+    borderRadius: RADIUS.xl,
     padding: SPACING.lg,
-    ...SHADOWS.sm,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    ...SHADOWS.md,
   },
   centerContent: {
-    justifyContent: 'center' as const,
-    alignItems: 'center' as const,
+    justifyContent: "center" as const,
+    alignItems: "center" as const,
   },
 } as const;

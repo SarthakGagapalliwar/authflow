@@ -31,9 +31,7 @@ export const OtpManager = {
     otpStore.set(normalizedEmail, otpRecord);
     AnalyticsService.logOtpGenerated(normalizedEmail);
 
-    if (__DEV__) {
-      OtpNotifier.showOtp(normalizedEmail, otpRecord.otp);
-    }
+    OtpNotifier.showOtp(normalizedEmail, otpRecord.otp);
 
     return otpRecord;
   },
